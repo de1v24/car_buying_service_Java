@@ -3,6 +3,11 @@ package CarDealer.model.order;
 import CarDealer.model.car.CarConfiguration;
 import CarDealer.model.enums.OrderStatusCustom;
 import CarDealer.model.user.Client;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 
 public class CustomOrder extends Order {
     private final CarConfiguration configuration;
@@ -12,16 +17,6 @@ public class CustomOrder extends Order {
         super(id, client);
         this.configuration = configuration;
         this.status = OrderStatusCustom.CREATED;
-    }
-
-    public CarConfiguration getConfiguration() {
-        return configuration;
-    }
-    public OrderStatusCustom getStatus() {
-        return status;
-    }
-    public void setStatus(OrderStatusCustom status) {
-        this.status = status;
     }
 
 }

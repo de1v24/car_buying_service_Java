@@ -7,9 +7,13 @@ import java.util.*;
 
 public class InMemmoryTestDriveRepository implements TestDriveRepository {
     private final Map<Long, TestDriveRequest> storage = new HashMap<>();
+    private long currentId = 1L;
 
     @Override
     public TestDriveRequest save(TestDriveRequest entity) {
+        if (entity.getId() == null || entity.getId() == 0) {
+            entity.setId(currentId++);
+        }
         storage.put(entity.getId(), entity);
         return entity;
     }

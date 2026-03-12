@@ -13,7 +13,6 @@ import java.util.List;
 
 public class TestDriveServiceImpl implements TestDriveService {
     private final TestDriveRepository testDriveRepository;
-    private long idCounter = 1L;
 
     public TestDriveServiceImpl(TestDriveRepository testDriveRepository) {
         this.testDriveRepository = testDriveRepository;
@@ -25,7 +24,7 @@ public class TestDriveServiceImpl implements TestDriveService {
             throw new IllegalArgumentException("Нельзя назначить тест-драйв в прошлое");
         }
 
-        TestDriveRequest request = new TestDriveRequest(idCounter++, client, car, dateTime);
+        TestDriveRequest request = new TestDriveRequest(null, client, car, dateTime, TestDriveStatus.REQUESTED);
         return testDriveRepository.save(request);
     }
 

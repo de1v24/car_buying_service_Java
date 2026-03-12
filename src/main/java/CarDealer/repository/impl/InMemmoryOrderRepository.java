@@ -7,9 +7,13 @@ import java.util.*;
 
 public class InMemmoryOrderRepository implements OrderRepository {
     private final Map<Long, Order> storage = new HashMap<>();
+    private long currentId = 1L;
 
     @Override
     public Order save(Order order) {
+        if (order.getId() == null || order.getId() == 0) {
+            order.setId(currentId++);
+        }
         storage.put(order.getId(), order);
         return order;
     }

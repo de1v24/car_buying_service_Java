@@ -12,6 +12,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 
@@ -32,7 +33,7 @@ public class TestDriveTest {
 
         client = new Client(1L, "Крипер 2004");
 
-        model = new CarModel("Mercedes-Benz GLS", 9000000, BodyType.SUV, FuelType.GASOLINE,
+        model = new CarModel("Mercedes-Benz GLS", new BigDecimal("9000000"), BodyType.SUV, FuelType.GASOLINE,
                 TransmissionType.AUTOMATIC, DriveType.AWD, 600, new HashMap<>());
 
         car = new Car(1000L, model, "123456", "silver", 6.8);

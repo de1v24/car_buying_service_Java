@@ -22,8 +22,6 @@ public class OrderServiceImpl implements OrderService {
     private final UserRepository userRepository;
     private final Random random = new Random();
 
-    private long orderIdCounter = 1L;
-
     public OrderServiceImpl(OrderRepository orderRepository, UserRepository userRepository) {
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
@@ -31,7 +29,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public InStockOrder createInStockOrder(Client client, Car car) {
-        InStockOrder order = new InStockOrder(orderIdCounter++, client, car);
+        InStockOrder order = new InStockOrder(null, client, car);
         assignRandomManager(order);
         orderRepository.save(order);
         return order;
@@ -39,7 +37,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public CustomOrder createCustomOrder(Client client, CarConfiguration configuration) {
-        CustomOrder order = new CustomOrder(orderIdCounter++, client, configuration);
+        CustomOrder order = new CustomOrder(null, client, configuration);
         assignRandomManager(order);
         orderRepository.save(order);
         return order;

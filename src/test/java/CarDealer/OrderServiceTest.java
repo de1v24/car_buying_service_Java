@@ -14,6 +14,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -35,7 +36,7 @@ public class OrderServiceTest {
 
         testClient = new Client(1L, "Данил Колбасенко");
 
-        CarModel model = new CarModel("BMW M5", 8000000, BodyType.SUV, FuelType.DIESEL,
+        CarModel model = new CarModel("BMW M5", new BigDecimal("8000000"), BodyType.SUV, FuelType.DIESEL,
                 TransmissionType.AUTOMATIC, DriveType.AWD, 300, new HashMap<>());
 
         testCar = new Car(100L, model, "S005IS", "Black", 3.0);

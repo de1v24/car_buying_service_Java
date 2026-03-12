@@ -1,7 +1,9 @@
 package CarDealer.model.user;
 
 import CarDealer.model.enums.UserRole;
+import lombok.Getter;
 
+@Getter
 public abstract class User {
     private final Long id;
     private final String name;
@@ -11,15 +13,5 @@ public abstract class User {
         this.id = id;
         this.name = name;
         this.role = role;
-    }
-
-    public Long getId() {
-        return id;
-    }
-    public String getName() {
-        return name;
-    }
-    public UserRole getRole() {
-        return role;
     }
 }
