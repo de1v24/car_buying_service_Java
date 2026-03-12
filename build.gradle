@@ -3,7 +3,7 @@ plugins {
     id 'idea'
 }
 
-group = 'org.example'
+group = 'CarDealer'
 version = '1.0-SNAPSHOT'
 
 java {
