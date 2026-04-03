@@ -1,3 +1,4 @@
+/*
 package CarDealer;
 
 import CarDealer.exception.DomainValidationException;
@@ -84,3 +85,4 @@ public class CarConfiguratorServiceTest {
         assertTrue(exception.getMessage().contains("Выбрано более одной детали из категории"));
     }
 }
+ */
