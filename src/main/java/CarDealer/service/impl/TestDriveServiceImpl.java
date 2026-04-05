@@ -7,43 +7,49 @@ import CarDealer.model.enums.TestDriveStatus;
 import CarDealer.model.user.Client;
 import CarDealer.repository.TestDriveRepository;
 import CarDealer.service.TestDriveService;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
+@Service
+@RequiredArgsConstructor
 public class TestDriveServiceImpl implements TestDriveService {
     private final TestDriveRepository testDriveRepository;
 
-    public TestDriveServiceImpl(TestDriveRepository testDriveRepository) {
-        this.testDriveRepository = testDriveRepository;
-    }
-
     @Override
+    @Transactional
     public TestDriveRequest createRequest(Client client, Car car, LocalDateTime dateTime) {
         if (dateTime.isBefore(LocalDateTime.now())) {
             throw new IllegalArgumentException("Нельзя назначить тест-драйв в прошлое");
         }
 
-        TestDriveRequest request = new TestDriveRequest(null, client, car, dateTime, TestDriveStatus.REQUESTED);
+        TestDriveRequest request = new TestDriveRequest(client, car, dateTime, TestDriveStatus.REQUESTED);
         return testDriveRepository.save(request);
     }
 
     @Override
-    public void approveRequest(Long requestId) {
+    @Transactional
+    public void approveRequest(UUID requestId) {
         TestDriveRequest request = findRequest(requestId);
         request.setStatus(TestDriveStatus.CONFIRMED);
         testDriveRepository.save(request);
     }
 
     @Override
-    public void completeRequest(Long requestId) {
+    @Transactional
+    public void completeRequest(UUID requestId) {
         TestDriveRequest request = findRequest(requestId);
         request.setStatus(TestDriveStatus.COMPLETED);
         testDriveRepository.save(request);
     }
 
     @Override
-    public void cancelRequest(Long requestId) {
+    @Transactional
+    public void cancelRequest(UUID requestId) {
         TestDriveRequest request = findRequest(requestId);
         request.setStatus(TestDriveStatus.CANCELED);
         testDriveRepository.save(request);
@@ -54,7 +60,7 @@ public class TestDriveServiceImpl implements TestDriveService {
         return testDriveRepository.findAll();
     }
 
-    private TestDriveRequest findRequest(Long id) {
+    private TestDriveRequest findRequest(UUID id) {
         return testDriveRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Заявка на тест-драйв не найдена"));
     }
 }

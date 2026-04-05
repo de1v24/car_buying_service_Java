@@ -6,11 +6,12 @@ import CarDealer.model.user.Client;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 public interface TestDriveService {
     TestDriveRequest createRequest(Client client, Car car, LocalDateTime dateTime);
-    void approveRequest(Long requestId);
-    void completeRequest(Long requreId);
-    void cancelRequest(Long requreId);
+    void approveRequest(UUID requestId);
+    void completeRequest(UUID requreId);
+    void cancelRequest(UUID requreId);
     List<TestDriveRequest> getAllRequests();
 }
