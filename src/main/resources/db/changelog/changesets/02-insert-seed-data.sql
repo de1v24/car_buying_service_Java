@@ -1,6 +1,6 @@
 INSERT INTO users (id, name, role) VALUES
-                                       ('11111111-1111-1111-1111-111111111111', 'Макс', 'MANAGER'),
-                                       ('22222222-2222-2222-2222-222222222222', 'Крипер', 'CLIENT');
+                                       ('9b293365-02fe-4a7f-b13d-64c55377f025', 'Макс', 'MANAGER'),
+                                       ('e76e1db6-ed72-4b46-9875-c3303d4d0843', 'Крипер', 'CLIENT');
 
 INSERT INTO car_models (id, name, base_price, body_type, fuel_type, transmission_type, drive_type, horse_power) VALUES
     ('33333333-3333-3333-3333-333333333333', 'BMW X5', 5000000.00, 'SUV', 'GASOLINE', 'AUTOMATIC', 'AWD', 340);
