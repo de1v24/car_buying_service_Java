@@ -14,10 +14,12 @@ import CarDealer.model.user.Client;
 import CarDealer.repository.CarConfigurationRepository;
 import CarDealer.repository.CarRepository;
 import CarDealer.repository.UserRepository;
+import CarDealer.security.SecurityUtils;
 import CarDealer.service.OrderService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,15 +31,17 @@ import java.util.UUID;
 @Tag(name = "Orders", description = "Управление заказами автомобилей")
 public class OrderController {
     private final OrderService orderService;
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
     private final CarRepository carRepository;
     private final CarConfigurationRepository carConfigurationRepository;
     private final OrderMapper orderMapper;
 
     @PostMapping("/in-stock")
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
     @Operation(summary = "Создать заказ на стоковый автомобиль")
     public InStockOrderDTO createInStockOrder(@RequestBody CreateInStockOrderDTO dto) {
-        Client client = (Client) userRepository.findById(dto.getClientId()).orElseThrow(() -> new EntityNotFoundException("Клиент не найден"));
+        UUID currentUserId = SecurityUtils.getCurrentUserId();
+        Client client = (Client) userRepository.findById(currentUserId).orElseThrow(() -> new EntityNotFoundException("Клиент не найден"));
         Car car = carRepository.findById(dto.getCarId()).orElseThrow(() -> new EntityNotFoundException("Автомобиль не найден"));
 
         InStockOrder order = orderService.createInStockOrder(client, car);
@@ -45,9 +49,11 @@ public class OrderController {
     }
 
     @PostMapping("/custom")
+    @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
     @Operation(summary = "Создать заказ на кастомную комплектацию")
     public CustomOrderDTO createCustomOrder(@RequestBody CreateCustomOrderDTO dto) {
-        Client client = (Client) userRepository.findById(dto.getClientId()).orElseThrow(() -> new EntityNotFoundException("Клиент не найден"));
+        UUID currentUserId = SecurityUtils.getCurrentUserId();
+        Client client = (Client) userRepository.findById(currentUserId).orElseThrow(() -> new EntityNotFoundException("Клиент не найден"));
         CarConfiguration config = carConfigurationRepository.findById(dto.getConfigurationId()).orElseThrow(() -> new EntityNotFoundException("Комплекьация не найдена"));
 
         CustomOrder order = orderService.createCustomOrder(client, config);

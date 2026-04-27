@@ -10,8 +10,11 @@ import CarDealer.model.user.Client;
 import CarDealer.model.user.Manager;
 import CarDealer.repository.OrderRepository;
 import CarDealer.repository.UserRepository;
+import CarDealer.security.SecurityUtils;
 import CarDealer.service.OrderService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PostAuthorize;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,16 +46,32 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<InStockOrder> getAllInStockOrders() {
-        return orderRepository.findAllInStockOrders();
+        if (SecurityUtils.hasRole("MANAGER") || SecurityUtils.hasRole("ADMIN")) {
+            return orderRepository.findAllInStockOrders();
+        } else {
+            UUID currentUserId = SecurityUtils.getCurrentUserId();
+            return orderRepository.findAllInStockOrders().stream().filter(order ->
+                    order.getClient().getId().equals(currentUserId)).toList();
+        }
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<CustomOrder> getAllCustomOrders() {
-        return orderRepository.findAllCustomOrder();
+        if (SecurityUtils.hasRole("MANAGER") || SecurityUtils.hasRole("ADMIN")) {
+            return orderRepository.findAllCustomOrder();
+        } else {
+            UUID currentUserId = SecurityUtils.getCurrentUserId();
+            return orderRepository.findAllCustomOrder().stream().filter(order ->
+                    order.getClient().getId().equals(currentUserId)).toList();
+        }
     }
 
     @Override
+    @Transactional(readOnly = true)
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER') or returnObject.client.id == T(CarDealer.security.SecurityUtils).getCurrentUserId()")
     public InStockOrder getInStockOrderById(UUID id) {
         Order order = orderRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Заказ с ID " + id + " не найден"));
@@ -64,6 +83,8 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER') or returnObject.client.id == T(CarDealer.security.SecurityUtils).getCurrentUserId()")
     public CustomOrder getCustomOrderById(UUID id) {
         Order order = orderRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Заказ с ID " + id + " не найден"));
