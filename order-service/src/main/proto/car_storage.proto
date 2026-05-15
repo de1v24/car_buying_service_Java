@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "CarDealer.grpc.car";
+
+package cardealer.grpc;
+
+service CarStorageService {
+  rpc GetAvailableCars (EmptyRequest) returns (CarListResponse);
+  rpc GetCarById (CarRequest) returns (CarResponse);
+}
+
+message EmptyRequest {}
+
+message CarRequest {
+  string car_id = 1;
+}
+
+message CarResponse {
+  string id = 1;
+  string vin = 2;
+  string color = 3;
+  double engine_volume = 4;
+  string model_name = 5;
+}
+
+message CarListResponse {
+  repeated CarResponse cars = 1;
+}

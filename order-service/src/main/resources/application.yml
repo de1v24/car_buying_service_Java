@@ -27,3 +27,9 @@ spring:
     port: 5672
     username: guest
     password: guest
+
+grpc:
+  client:
+    storage-service-grpc:
+      address: 'static://127.0.0.1:9090'
+      negotiation-type: plaintext
